@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kimark"
+version = "1.0.0"
+description = "Mark audio and images as AI-generated (EU AI Act Art. 50): IPTC/XMP + ID3 metadata and optional AudioSeal/TrustMark watermarks"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Tokenstrom" }]
+keywords = ["ai-act", "article-50", "watermark", "xmp", "iptc", "audioseal", "trustmark", "ai-generated", "tts"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia",
+]
+
+[project.optional-dependencies]
+image = ["Pillow>=10.3"]
+audio-watermark = ["numpy", "torch", "torchaudio", "audioseal"]
+image-watermark = ["Pillow>=10.3", "torch", "trustmark"]
+
+[project.urls]
+Homepage = "https://tokenstrom.com"
+Repository = "https://github.com/tokenstrom/kimark"
+
+[project.scripts]
+kimark = "kimark:main"
+
+[tool.setuptools]
+py-modules = ["kimark"]
